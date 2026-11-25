@@ -10,8 +10,8 @@ rules:
     requirement: Each flow that handles payment card data lists which elements it touches, such as the primary account number, cardholder name, expiry date and service code, and whether any sensitive authentication data such as the full track, card verification code or PIN is ever present.
     evidence_hints: [PAN, cardholder, CVV, CVC, track, PIN, expiry]
     applies_when: {data_classes: [cardholder-data]}
-    compliance_refs: ["PCI-DSS-v4.0.1 3.2.1"]
-    source: {kind: reference, name: "PCI DSS v4.0.1 Requirement 3", url: https://www.pcisecuritystandards.org/, licence: "PCI SSC, cited only", text_reused: none}
+    compliance_refs: ["PCI-DSS-v4.0.1 1.2.4", "PCI-DSS-v4.0.1 12.5.2"]
+    source: {kind: reference, name: "PCI DSS v4.0.1 Requirements 1 and 12", url: https://www.pcisecuritystandards.org/, licence: "PCI SSC, cited only", text_reused: none}
   - id: IND-SEC-PCI-002
     title: Sensitive authentication data is never stored after authorisation
     severity: critical
@@ -34,7 +34,7 @@ rules:
     title: Account numbers are protected in transit everywhere
     severity: critical
     tags: [pci, cardholder-data, tls, encryption]
-    requirement: Account numbers cross any untrusted network only under TLS 1.2 or later with strong cipher suites, and under zero trust the same applies on internal networks. The design names where encryption starts and ends.
+    requirement: Account numbers cross any network, public or internal, only under TLS 1.2 or later with strong cipher suites. The design names where encryption starts and ends.
     evidence_hints: [TLS, in transit, encrypted, public network, end to end]
     applies_when: {data_classes: [cardholder-data]}
     compliance_refs: ["PCI-DSS-v4.0.1 4.2.1", "NIST-800-52 Section 3"]
@@ -87,13 +87,13 @@ rules:
     compliance_refs: ["PCI-DSS-v4.0.1 3.2.1"]
     source: {kind: reference, name: "PCI DSS v4.0.1 Requirement 3.2", url: https://www.pcisecuritystandards.org/, licence: "PCI SSC, cited only", text_reused: none}
   - id: IND-SEC-PCI-010
-    title: Access to cardholder data is need-to-know with multi-factor administration
+    title: Access to cardholder data is need-to-know with multi-factor authentication
     severity: high
     tags: [pci, cardholder-data, authz, security]
-    requirement: Only roles with a stated need can read account data, administrative access into the cardholder data environment requires multi-factor authentication, and access is logged.
+    requirement: Only roles with a stated need can read account data, all access into the cardholder data environment requires multi-factor authentication, and access is logged.
     evidence_hints: [need to know, MFA, multi-factor, admin, access]
     applies_when: {data_classes: [cardholder-data]}
-    compliance_refs: ["PCI-DSS-v4.0.1 7.2", "PCI-DSS-v4.0.1 8.4.2"]
+    compliance_refs: ["PCI-DSS-v4.0.1 7.2", "PCI-DSS-v4.0.1 8.4.1", "PCI-DSS-v4.0.1 8.4.2"]
     source: {kind: reference, name: "PCI DSS v4.0.1 Requirements 7 and 8", url: https://www.pcisecuritystandards.org/, licence: "PCI SSC, cited only", text_reused: none}
   - id: IND-SEC-PCI-011
     title: Backups are encrypted and non-production never holds real account numbers

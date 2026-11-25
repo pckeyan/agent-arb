@@ -4,11 +4,11 @@ version: 0.1.0
 description: Principles from the foundational distributed systems literature, restated in Agent ARB's own words with a citation. No text reused; the authors have not reviewed or endorsed this pack.
 rules:
   - id: AUT-DIST-001
-    title: The network is not reliable, fast, secure or homogeneous
+    title: Remote calls are designed for an unreliable network
     severity: high
     tags: [failure, network, resilience, integration]
-    requirement: The design does not assume the network is always available, has zero latency, infinite bandwidth, is secure, has a fixed topology, or has one administrator. Each remote call path says what happens when the network is partitioned or slow.
-    evidence_hints: [partition, network failure, latency, bandwidth]
+    requirement: Each remote call path states what happens when the network is partitioned, slow, or drops or duplicates messages. A design that treats remote calls like local calls fails.
+    evidence_hints: [partition, network failure, slow, latency, duplicate, timeout]
     source: {kind: author-principle, name: L. Peter Deutsch and colleagues at Sun Microsystems, locator: "The Fallacies of Distributed Computing", text_reused: none}
   - id: AUT-DIST-002
     title: Choose consistency or availability under partition, explicitly

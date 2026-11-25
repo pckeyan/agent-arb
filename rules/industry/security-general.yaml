@@ -6,6 +6,7 @@ rules:
   - id: IND-SEC-001
     title: A threat model names trust boundaries and the top threats
     severity: high
+    target: document
     tags: [security]
     requirement: The design identifies trust boundaries, the assets worth protecting, and the threats considered for each boundary, with a mitigation or an accepted risk for each.
     evidence_hints: [threat model, trust boundary, STRIDE, attacker, mitigation]
@@ -30,7 +31,7 @@ rules:
   - id: IND-SEC-004
     title: Supply chain controls on dependencies and images
     severity: medium
-    tags: [security, delivery]
+    tags: [delivery, deployment]
     requirement: Dependencies and container images are pinned, scanned, and built in a pipeline that produces provenance, and the design names the level of assurance aimed for.
     evidence_hints: [SBOM, provenance, scan, pinned, SLSA, signed]
     source: {kind: public-domain, name: "NIST SP 800-204C", locator: "DevSecOps practices for microservices", url: https://csrc.nist.gov/pubs/sp/800/204/c/final, licence: public domain (US government work)}
