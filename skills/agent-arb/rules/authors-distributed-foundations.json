@@ -6,7 +6,7 @@
  "rules": [
   {
    "id": "AUT-DIST-001",
-   "title": "The network is not reliable, fast, secure or homogeneous",
+   "title": "Remote calls are designed for an unreliable network",
    "scope": "architecture",
    "target": "decision",
    "type": "check",
@@ -17,13 +17,15 @@
     "resilience",
     "integration"
    ],
-   "requirement": "The design does not assume the network is always available, has zero latency, infinite bandwidth, is secure, has a fixed topology, or has one administrator. Each remote call path says what happens when the network is partitioned or slow.",
+   "requirement": "Each remote call path states what happens when the network is partitioned, slow, or drops or duplicates messages. A design that treats remote calls like local calls fails.",
    "question": "",
    "evidence_hints": [
     "partition",
     "network failure",
+    "slow",
     "latency",
-    "bandwidth"
+    "duplicate",
+    "timeout"
    ],
    "expects": [],
    "applies_when": {
@@ -108,15 +110,14 @@
     "integration",
     "messaging"
    ],
-   "requirement": "Where a business operation updates more than one service, the design uses local transactions plus asynchronous messaging, idempotent handlers and compensating actions rather than a two-phase commit across services, or justifies the exception.",
+   "requirement": "Where a business operation updates more than one service, the design uses local transactions and asynchronous messaging rather than a two-phase commit across services, or justifies the exception. Compensation is covered by AUT-INT-006.",
    "question": "",
    "evidence_hints": [
-    "saga",
-    "compensate",
-    "outbox",
     "two-phase",
     "distributed transaction",
-    "idempotent"
+    "local transaction",
+    "outbox",
+    "saga"
    ],
    "expects": [],
    "applies_when": {
@@ -282,7 +283,107 @@
    "overrides": null,
    "reviewed_by": "",
    "reviewed_on": ""
+  },
+  {
+   "id": "AUT-DIST-007",
+   "title": "Ordering does not rely on wall clocks",
+   "scope": "architecture",
+   "target": "decision",
+   "type": "check",
+   "severity": "medium",
+   "tags": [
+    "ordering",
+    "consistency",
+    "replication"
+   ],
+   "requirement": "Where the design orders events or resolves conflicts across nodes, it uses sequence numbers, versions, logical clocks or a single writer, not timestamps taken from different machines' clocks.",
+   "question": "",
+   "evidence_hints": [
+    "sequence number",
+    "version",
+    "logical clock",
+    "vector clock",
+    "single writer",
+    "timestamp",
+    "last write wins"
+   ],
+   "expects": [],
+   "applies_when": {
+    "data_classes": [],
+    "tags_any": [
+     "ordering",
+     "consistency",
+     "replication",
+     "messaging"
+    ],
+    "min_tier": null
+   },
+   "level": null,
+   "compliance_refs": [],
+   "source": {
+    "kind": "author-principle",
+    "name": "Leslie Lamport",
+    "locator": "Time, Clocks, and the Ordering of Events in a Distributed System, CACM, 1978",
+    "url": "",
+    "licence": "",
+    "text_reused": "none"
+   },
+   "status": "approved",
+   "overrides": null,
+   "reviewed_by": "",
+   "reviewed_on": ""
+  },
+  {
+   "id": "AUT-DIST-008",
+   "title": "Agreement across nodes uses a proven consensus protocol with a majority quorum",
+   "scope": "architecture",
+   "target": "decision",
+   "type": "check",
+   "severity": "high",
+   "tags": [
+    "consistency",
+    "replication",
+    "availability"
+   ],
+   "requirement": "Where the design elects a leader, holds a distributed lock or agrees on shared state, it uses an established consensus implementation such as Raft or Paxos, for example etcd or ZooKeeper, names the quorum size, says what happens when a majority is unreachable, and says how a deposed leader is fenced off.",
+   "question": "",
+   "evidence_hints": [
+    "consensus",
+    "Raft",
+    "Paxos",
+    "quorum",
+    "majority",
+    "leader election",
+    "fencing",
+    "etcd",
+    "ZooKeeper"
+   ],
+   "expects": [],
+   "applies_when": {
+    "data_classes": [],
+    "tags_any": [
+     "consistency",
+     "replication",
+     "availability",
+     "ordering"
+    ],
+    "min_tier": null
+   },
+   "level": null,
+   "compliance_refs": [],
+   "source": {
+    "kind": "author-principle",
+    "name": "Leslie Lamport",
+    "locator": "The Part-Time Parliament, ACM TOCS, 1998",
+    "url": "",
+    "licence": "",
+    "text_reused": "none"
+   },
+   "status": "approved",
+   "overrides": null,
+   "reviewed_by": "",
+   "reviewed_on": ""
   }
  ],
- "content_hash": "8c44bf43122b6a21"
+ "content_hash": "13b4a97ac4552cf6"
 }

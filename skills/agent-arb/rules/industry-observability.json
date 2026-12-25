@@ -534,7 +534,7 @@
     "tags_any": [],
     "min_tier": null
    },
-   "level": 2,
+   "level": 3,
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -589,5 +589,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "723764cfc41890e4"
+ "content_hash": "70c28a309c6a8e21"
 }

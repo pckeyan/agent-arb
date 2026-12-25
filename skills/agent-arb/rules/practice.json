@@ -199,7 +199,7 @@
    "id": "PRC-DEC-006",
    "title": "Who was consulted and who is affected",
    "scope": "practice",
-   "target": "decision",
+   "target": "document",
    "type": "advisory",
    "severity": "low",
    "tags": [
@@ -207,7 +207,7 @@
     "decision-record"
    ],
    "requirement": "",
-   "question": "Who gave advice on this decision, which teams are affected by it, and have they seen it in this form?",
+   "question": "Who gave advice on this design, which teams are affected by it, and have they seen this version of the document?",
    "evidence_hints": [],
    "expects": [],
    "applies_when": {
@@ -325,7 +325,7 @@
    "tags": [
     "quality-attributes"
    ],
-   "requirement": "The document names the quality attributes that matter and puts them in priority order, so trade-offs between decisions can be resolved consistently.",
+   "requirement": "The document names the quality attributes that matter and puts them in priority order, and the decisions refer to that order when they trade one against another.",
    "question": "",
    "evidence_hints": [
     "priority",
@@ -441,7 +441,7 @@
    "scope": "practice",
    "target": "document",
    "type": "check",
-   "severity": "medium",
+   "severity": "high",
    "tags": [
     "stakeholders",
     "reliability"
@@ -585,5 +585,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "7e4771879c124619"
+ "content_hash": "8a2845c3d9c26227"
 }

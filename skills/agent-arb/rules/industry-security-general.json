@@ -8,7 +8,7 @@
    "id": "IND-SEC-001",
    "title": "A threat model names trust boundaries and the top threats",
    "scope": "architecture",
-   "target": "decision",
+   "target": "document",
    "type": "check",
    "severity": "high",
    "tags": [
@@ -139,8 +139,8 @@
    "type": "check",
    "severity": "medium",
    "tags": [
-    "security",
-    "delivery"
+    "delivery",
+    "deployment"
    ],
    "requirement": "Dependencies and container images are pinned, scanned, and built in a pipeline that produces provenance, and the design names the level of assurance aimed for.",
    "question": "",
@@ -215,5 +215,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "4c9e39849bb6a63b"
+ "content_hash": "2e5608d5e84b47f6"
 }

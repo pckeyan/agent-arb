@@ -217,21 +217,21 @@
   },
   {
    "id": "IND-REL-006",
-   "title": "Separate configuration from code and from secrets",
+   "title": "Separate configuration from code",
    "scope": "design",
    "target": "decision",
    "type": "check",
-   "severity": "low",
+   "severity": "medium",
    "tags": [
     "deployment",
     "delivery"
    ],
-   "requirement": "Environment-specific configuration is supplied at deploy time rather than built into the artifact, and secrets are supplied through a secret store rather than configuration files.",
+   "requirement": "Environment-specific configuration is supplied at deploy time rather than built into the artifact. Secrets are covered by IND-SEC-S2S-010.",
    "question": "",
    "evidence_hints": [
     "config",
     "environment variable",
-    "secret store",
+    "deploy time",
     "artifact"
    ],
    "expects": [],
@@ -256,5 +256,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "dc42e1ede41ab210"
+ "content_hash": "41f3b46b2efd0ff6"
 }

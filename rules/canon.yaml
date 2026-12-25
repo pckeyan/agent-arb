@@ -5,7 +5,7 @@ authors:
   - name: Leslie Lamport
     works: ["Time, Clocks, and the Ordering of Events in a Distributed System (1978)", "The Part-Time Parliament (1998)"]
     pack: distributed-foundations
-    status: candidate
+    status: in
     principles: [ordering of events without a global clock, consensus requires a majority and a stable leader]
   - name: Eric Brewer
     works: ["CAP Twelve Years Later (2012)"]
@@ -61,7 +61,7 @@ authors:
     status: in
   - name: Mark Richards, Neal Ford
     works: ["Fundamentals of Software Architecture (2020)", "Software Architecture: The Hard Parts (2021)"]
-    pack: structure-domain, practice
+    pack: practice
     status: in
   - name: Simon Brown
     works: ["The C4 model (c4model.com, CC BY 4.0)", "Software Architecture for Developers"]
@@ -120,10 +120,6 @@ authors:
     works: ["A Philosophy of Software Design (2018)"]
     pack: practice
     status: in
-  - name: Murat Erder, Pierre Pureur, Eoin Woods
-    works: ["Continuous Architecture in Practice (2021)"]
-    pack: practice
-    status: candidate
   - name: Betsy Beyer and the Google SRE authors
     works: ["Site Reliability Engineering (2016)", "The Site Reliability Workbook (2018)"]
     pack: observability, stability-operations

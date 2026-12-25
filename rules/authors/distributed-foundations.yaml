@@ -22,8 +22,8 @@ rules:
     title: Cross-service writes avoid distributed transactions
     severity: high
     tags: [consistency, data, integration, messaging]
-    requirement: Where a business operation updates more than one service, the design uses local transactions plus asynchronous messaging, idempotent handlers and compensating actions rather than a two-phase commit across services, or justifies the exception.
-    evidence_hints: [saga, compensate, outbox, two-phase, distributed transaction, idempotent]
+    requirement: Where a business operation updates more than one service, the design uses local transactions and asynchronous messaging rather than a two-phase commit across services, or justifies the exception. Compensation is covered by AUT-INT-006.
+    evidence_hints: [two-phase, distributed transaction, local transaction, outbox, saga]
     applies_when: {tags_any: [data, integration, messaging, consistency]}
     source: {kind: author-principle, name: Pat Helland, locator: "Life beyond Distributed Transactions: an Apostate's Opinion, CIDR 2007", text_reused: none}
   - id: AUT-DIST-004
@@ -51,3 +51,19 @@ rules:
     evidence_hints: [ordering, partition key, at-least-once, exactly-once, duplicate, offset]
     applies_when: {tags_any: [messaging, ordering, integration, data]}
     source: {kind: author-principle, name: Martin Kleppmann, locator: "Designing Data-Intensive Applications, Chapter 11, Stream Processing", text_reused: none}
+  - id: AUT-DIST-007
+    title: Ordering does not rely on wall clocks
+    severity: medium
+    tags: [ordering, consistency, replication]
+    requirement: Where the design orders events or resolves conflicts across nodes, it uses sequence numbers, versions, logical clocks or a single writer, not timestamps taken from different machines' clocks.
+    evidence_hints: [sequence number, version, logical clock, vector clock, single writer, timestamp, last write wins]
+    applies_when: {tags_any: [ordering, consistency, replication, messaging]}
+    source: {kind: author-principle, name: Leslie Lamport, locator: "Time, Clocks, and the Ordering of Events in a Distributed System, CACM, 1978", text_reused: none}
+  - id: AUT-DIST-008
+    title: Agreement across nodes uses a proven consensus protocol with a majority quorum
+    severity: high
+    tags: [consistency, replication, availability]
+    requirement: Where the design elects a leader, holds a distributed lock or agrees on shared state, it uses an established consensus implementation such as Raft or Paxos, for example etcd or ZooKeeper, names the quorum size, says what happens when a majority is unreachable, and says how a deposed leader is fenced off.
+    evidence_hints: [consensus, Raft, Paxos, quorum, majority, leader election, fencing, etcd, ZooKeeper]
+    applies_when: {tags_any: [consistency, replication, availability, ordering]}
+    source: {kind: author-principle, name: Leslie Lamport, locator: "The Part-Time Parliament, ACM TOCS, 1998", text_reused: none}

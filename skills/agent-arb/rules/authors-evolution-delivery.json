@@ -91,7 +91,7 @@
   },
   {
    "id": "AUT-EVO-003",
-   "title": "Decisions are recorded with context, options and consequences",
+   "title": "Decisions state their consequences and status",
    "scope": "practice",
    "target": "decision",
    "type": "check",
@@ -99,14 +99,14 @@
    "tags": [
     "decision-record"
    ],
-   "requirement": "Each significant decision has a record stating the context, the options considered, the choice, the consequences, and its status, so that it can be revisited later with the reasoning intact.",
+   "requirement": "Each significant decision states its consequences, good and bad, and its status, such as proposed, accepted or superseded, so it can be revisited later with the reasoning intact.",
    "question": "",
    "evidence_hints": [
-    "ADR",
-    "decision record",
-    "context",
     "consequences",
-    "status"
+    "status",
+    "accepted",
+    "superseded",
+    "ADR"
    ],
    "expects": [],
    "applies_when": {
@@ -176,7 +176,7 @@
    "id": "AUT-EVO-005",
    "title": "Decisions are deferred to the last responsible moment where cheap",
    "scope": "practice",
-   "target": "decision",
+   "target": "document",
    "type": "advisory",
    "severity": "low",
    "tags": [
@@ -208,5 +208,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "5667d7d6b3ce2140"
+ "content_hash": "e2b82a916c93f065"
 }
