@@ -38,11 +38,12 @@
    },
    "level": null,
    "compliance_refs": [
-    "PCI-DSS-v4.0.1 3.2.1"
+    "PCI-DSS-v4.0.1 1.2.4",
+    "PCI-DSS-v4.0.1 12.5.2"
    ],
    "source": {
     "kind": "reference",
-    "name": "PCI DSS v4.0.1 Requirement 3",
+    "name": "PCI DSS v4.0.1 Requirements 1 and 12",
     "locator": "",
     "url": "https://www.pcisecuritystandards.org/",
     "licence": "PCI SSC, cited only",
@@ -163,7 +164,7 @@
     "tls",
     "encryption"
    ],
-   "requirement": "Account numbers cross any untrusted network only under TLS 1.2 or later with strong cipher suites, and under zero trust the same applies on internal networks. The design names where encryption starts and ends.",
+   "requirement": "Account numbers cross any network, public or internal, only under TLS 1.2 or later with strong cipher suites. The design names where encryption starts and ends.",
    "question": "",
    "evidence_hints": [
     "TLS",
@@ -441,7 +442,7 @@
   },
   {
    "id": "IND-SEC-PCI-010",
-   "title": "Access to cardholder data is need-to-know with multi-factor administration",
+   "title": "Access to cardholder data is need-to-know with multi-factor authentication",
    "scope": "architecture",
    "target": "decision",
    "type": "check",
@@ -452,7 +453,7 @@
     "authz",
     "security"
    ],
-   "requirement": "Only roles with a stated need can read account data, administrative access into the cardholder data environment requires multi-factor authentication, and access is logged.",
+   "requirement": "Only roles with a stated need can read account data, all access into the cardholder data environment requires multi-factor authentication, and access is logged.",
    "question": "",
    "evidence_hints": [
     "need to know",
@@ -472,6 +473,7 @@
    "level": null,
    "compliance_refs": [
     "PCI-DSS-v4.0.1 7.2",
+    "PCI-DSS-v4.0.1 8.4.1",
     "PCI-DSS-v4.0.1 8.4.2"
    ],
    "source": {
@@ -536,5 +538,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "5578a7528f7790ce"
+ "content_hash": "f1bc64ce97e69d8e"
 }

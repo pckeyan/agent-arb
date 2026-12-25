@@ -97,7 +97,7 @@
    "id": "AUT-STAB-003",
    "title": "Four key delivery metrics are known for the service",
    "scope": "practice",
-   "target": "decision",
+   "target": "document",
    "type": "check",
    "severity": "low",
    "tags": [
@@ -137,7 +137,7 @@
    "id": "AUT-STAB-004",
    "title": "Toil is identified and has a reduction plan",
    "scope": "practice",
-   "target": "decision",
+   "target": "document",
    "type": "check",
    "severity": "low",
    "tags": [
@@ -176,7 +176,7 @@
    "id": "AUT-STAB-005",
    "title": "Capacity and failure assumptions are revisited after incidents",
    "scope": "practice",
-   "target": "decision",
+   "target": "document",
    "type": "check",
    "severity": "low",
    "tags": [
@@ -213,5 +213,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "f495b480e8870bda"
+ "content_hash": "a89aef326ad99687"
 }

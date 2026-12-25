@@ -22,6 +22,7 @@ rules:
     title: Four key delivery metrics are known for the service
     severity: low
     scope: practice
+    target: document
     tags: [delivery, deployment]
     requirement: The design or its operating plan names how deployment frequency, lead time for changes, change failure rate and time to restore are measured for this service.
     evidence_hints: [deployment frequency, lead time, change failure, restore]
@@ -31,6 +32,7 @@ rules:
     title: Toil is identified and has a reduction plan
     severity: low
     scope: practice
+    target: document
     tags: [delivery]
     requirement: Manual, repetitive operational work the design will create is named, and either automated in the design or scheduled for automation.
     evidence_hints: [manual, toil, runbook automation, operator]
@@ -39,6 +41,7 @@ rules:
     title: Capacity and failure assumptions are revisited after incidents
     severity: low
     scope: practice
+    target: document
     tags: [delivery, resilience]
     requirement: The operating plan names a blameless review for incidents and a path for its findings to change the design.
     evidence_hints: [postmortem, incident review, blameless, action item]

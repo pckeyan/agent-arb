@@ -323,7 +323,7 @@
    "id": "AUT-API-004",
    "title": "Simplicity, robustness and portability are stated design goals",
    "scope": "practice",
-   "target": "decision",
+   "target": "document",
    "type": "advisory",
    "severity": "info",
    "tags": [
@@ -354,5 +354,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "c11d271aa67a91cc"
+ "content_hash": "7df68c171076bbbb"
 }

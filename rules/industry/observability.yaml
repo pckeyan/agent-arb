@@ -106,7 +106,7 @@ rules:
   - id: IND-OBS-013
     title: Dashboards per audience
     severity: low
-    level: 2
+    level: 3
     tags: [observability]
     requirement: There are separate views for the operator, the on-call engineer and the business owner, each showing the signals that audience acts on.
     evidence_hints: [dashboard, operator, on-call, business]

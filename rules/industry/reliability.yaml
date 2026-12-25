@@ -41,10 +41,10 @@ rules:
     evidence_hints: [rollback, canary, blue-green, backward compatible, migration]
     source: {kind: cc-by, name: Google Cloud Architecture Framework, locator: Reliability, deploy safely, url: https://docs.cloud.google.com/architecture/framework/reliability, licence: CC BY 4.0, text_reused: adapted}
   - id: IND-REL-006
-    title: Separate configuration from code and from secrets
-    severity: low
+    title: Separate configuration from code
+    severity: medium
     scope: design
     tags: [deployment, delivery]
-    requirement: Environment-specific configuration is supplied at deploy time rather than built into the artifact, and secrets are supplied through a secret store rather than configuration files.
-    evidence_hints: [config, environment variable, secret store, artifact]
+    requirement: Environment-specific configuration is supplied at deploy time rather than built into the artifact. Secrets are covered by IND-SEC-S2S-010.
+    evidence_hints: [config, environment variable, deploy time, artifact]
     source: {kind: mit, name: The Twelve-Factor App, locator: Factor III, Config, url: https://12factor.net/config, licence: MIT, text_reused: none}

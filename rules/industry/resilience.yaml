@@ -50,7 +50,7 @@ rules:
     level: 1
     tags: [resilience, failure, reliability]
     requirement: The design lists how each dependency and each component can fail and what the system does in each case. A design that describes only successful flows fails this rule.
-    evidence_hints: [failure mode, when, fails, unavailable, partial]
+    evidence_hints: [failure mode, fails, unavailable, partial failure, error handling]
     source: {kind: cc-by, name: Google Cloud Architecture Framework, locator: Reliability, identify failure modes, url: https://docs.cloud.google.com/architecture/framework/reliability, licence: CC BY 4.0, text_reused: adapted}
   - id: IND-RES-007
     title: Exercise failure behaviour, do not assume it

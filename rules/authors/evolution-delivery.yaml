@@ -21,12 +21,12 @@ rules:
     applies_when: {tags_any: [delivery, deployment]}
     source: {kind: author-principle, name: Jez Humble and David Farley, locator: "Continuous Delivery, Chapter 5, Anatomy of the Deployment Pipeline", text_reused: none}
   - id: AUT-EVO-003
-    title: Decisions are recorded with context, options and consequences
+    title: Decisions state their consequences and status
     severity: medium
     scope: practice
     tags: [decision-record]
-    requirement: Each significant decision has a record stating the context, the options considered, the choice, the consequences, and its status, so that it can be revisited later with the reasoning intact.
-    evidence_hints: [ADR, decision record, context, consequences, status]
+    requirement: Each significant decision states its consequences, good and bad, and its status, such as proposed, accepted or superseded, so it can be revisited later with the reasoning intact.
+    evidence_hints: [consequences, status, accepted, superseded, ADR]
     source: {kind: author-principle, name: Michael Nygard, locator: "Documenting Architecture Decisions, 2011", url: https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions, text_reused: none}
   - id: AUT-EVO-004
     title: Feature flags have an owner and a removal date
@@ -41,6 +41,7 @@ rules:
     title: Decisions are deferred to the last responsible moment where cheap
     severity: low
     scope: practice
+    target: document
     type: advisory
     tags: [reversibility, decision-record]
     question: Which of the decisions in this document could be deferred until more is known, what would it cost to keep that option open, and why are you deciding now?

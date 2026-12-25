@@ -99,7 +99,7 @@
   {
    "id": "AUT-STR-003",
    "title": "Distribution is justified, not assumed",
-   "scope": "practice",
+   "scope": "architecture",
    "target": "decision",
    "type": "check",
    "severity": "medium",
@@ -119,7 +119,12 @@
    "expects": [],
    "applies_when": {
     "data_classes": [],
-    "tags_any": [],
+    "tags_any": [
+     "boundaries",
+     "coupling",
+     "domain",
+     "integration"
+    ],
     "min_tier": null
    },
    "level": null,
@@ -184,46 +189,6 @@
    "reviewed_on": ""
   },
   {
-   "id": "AUT-STR-005",
-   "title": "Architecture characteristics are ranked and traded explicitly",
-   "scope": "practice",
-   "target": "document",
-   "type": "check",
-   "severity": "medium",
-   "tags": [
-    "quality-attributes",
-    "tradeoff"
-   ],
-   "requirement": "The document ranks the characteristics that matter most for this system, such as availability, elasticity, security and evolvability, and the decisions reference that ranking when they trade one against another.",
-   "question": "",
-   "evidence_hints": [
-    "characteristics",
-    "priority",
-    "trade-off",
-    "-ilities"
-   ],
-   "expects": [],
-   "applies_when": {
-    "data_classes": [],
-    "tags_any": [],
-    "min_tier": null
-   },
-   "level": null,
-   "compliance_refs": [],
-   "source": {
-    "kind": "author-principle",
-    "name": "Mark Richards and Neal Ford",
-    "locator": "Fundamentals of Software Architecture, Chapters 4 to 6, Architecture Characteristics",
-    "url": "",
-    "licence": "",
-    "text_reused": "none"
-   },
-   "status": "approved",
-   "overrides": null,
-   "reviewed_by": "",
-   "reviewed_on": ""
-  },
-  {
    "id": "AUT-STR-006",
    "title": "Diagrams use consistent abstraction levels with a legend",
    "scope": "practice",
@@ -264,5 +229,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "72cfd405f9900451"
+ "content_hash": "9cbe05901ff827e2"
 }

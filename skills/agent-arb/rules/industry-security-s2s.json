@@ -13,7 +13,6 @@
    "severity": "critical",
    "tags": [
     "auth",
-    "security",
     "identity"
    ],
    "requirement": "No service accepts a call because it arrives from an internal network, a VPC, a private load balancer or a known IP range. Each call carries a verifiable identity.",
@@ -35,8 +34,7 @@
      "integration",
      "messaging",
      "api",
-     "network",
-     "security"
+     "network"
     ],
     "min_tier": null
    },
@@ -67,7 +65,6 @@
    "severity": "high",
    "tags": [
     "auth",
-    "security",
     "tls"
    ],
    "requirement": "For each service-to-service path the design names the mechanism, for example mutual TLS with workload certificates, OAuth 2.0 client credentials with signed tokens, or both, and which identity each side verifies.",
@@ -92,8 +89,7 @@
      "integration",
      "messaging",
      "api",
-     "network",
-     "security"
+     "network"
     ],
     "min_tier": null
    },
@@ -123,8 +119,7 @@
    "severity": "high",
    "tags": [
     "identity",
-    "auth",
-    "security"
+    "auth"
    ],
    "requirement": "The design names what issues service identities, for example a SPIFFE and SPIRE deployment, a service mesh, or a private certificate authority, and the trust domain those identities belong to.",
    "question": "",
@@ -143,8 +138,7 @@
      "auth",
      "authz",
      "identity",
-     "tls",
-     "security"
+     "tls"
     ],
     "min_tier": null
    },
@@ -173,26 +167,27 @@
    "tags": [
     "tls",
     "identity",
-    "security",
     "key-management"
    ],
-   "requirement": "Where certificates identify services, they have a short lifetime, rotation is automated, a revocation or rapid re-issue path exists, and the design says who operates the certificate authority.",
+   "requirement": "Where certificates identify services, the design states their lifetime, which is at most 90 days unless a company rule sets a shorter one, rotation is automated before expiry, a revocation or rapid re-issue path exists, and the design says who operates the certificate authority.",
    "question": "",
    "evidence_hints": [
     "rotation",
     "lifetime",
     "expiry",
+    "days",
     "revocation",
     "CA"
    ],
-   "expects": [],
+   "expects": [
+    "lifetime"
+   ],
    "applies_when": {
     "data_classes": [],
     "tags_any": [
      "tls",
      "identity",
-     "auth",
-     "security"
+     "auth"
     ],
     "min_tier": null
    },
@@ -222,10 +217,9 @@
    "severity": "high",
    "tags": [
     "auth",
-    "security",
     "identity"
    ],
-   "requirement": "Where access tokens are used between services, they are bound to the sender through proof of possession, such as DPoP or certificate-bound tokens, or the design justifies plain bearer tokens with a short lifetime and a stated replay risk.",
+   "requirement": "Where access tokens are used between services, they are bound to the sender through proof of possession, such as DPoP or certificate-bound tokens, or the design justifies plain bearer tokens with a stated lifetime of at most 60 minutes, unless a company rule sets a shorter one, and a stated replay risk.",
    "question": "",
    "evidence_hints": [
     "DPoP",
@@ -233,17 +227,19 @@
     "certificate-bound",
     "bearer",
     "replay",
+    "lifetime",
+    "minutes"
+   ],
+   "expects": [
     "lifetime"
    ],
-   "expects": [],
    "applies_when": {
     "data_classes": [],
     "tags_any": [
      "auth",
      "authz",
      "identity",
-     "api",
-     "security"
+     "api"
     ],
     "min_tier": null
    },
@@ -271,7 +267,6 @@
    "severity": "high",
    "tags": [
     "auth",
-    "security",
     "api"
    ],
    "requirement": "Signed tokens are validated against an algorithm allowlist, the audience and issuer are checked, expiry is enforced with a bounded clock skew, and signing keys rotate through a published key set.",
@@ -292,8 +287,7 @@
      "auth",
      "authz",
      "identity",
-     "api",
-     "security"
+     "api"
     ],
     "min_tier": null
    },
@@ -321,7 +315,6 @@
    "severity": "high",
    "tags": [
     "authz",
-    "security",
     "identity"
    ],
    "requirement": "Knowing who the caller is does not grant access. The design names the policy model, for example attribute-based or role-based, the point where policy is decided and enforced, and shows that each caller gets the minimum routes or operations it needs.",
@@ -341,8 +334,7 @@
      "auth",
      "authz",
      "identity",
-     "api",
-     "security"
+     "api"
     ],
     "min_tier": null
    },
@@ -374,8 +366,7 @@
    "tags": [
     "auth",
     "authz",
-    "identity",
-    "security"
+    "identity"
    ],
    "requirement": "Where a request on behalf of a user crosses several services, the design says how the user's identity and permissions reach the last service, for example through token exchange, so that a downstream service is not acting with the caller's broader privileges.",
    "question": "",
@@ -422,8 +413,7 @@
    "severity": "high",
    "tags": [
     "authz",
-    "network",
-    "security"
+    "network"
    ],
    "requirement": "Service-to-service policy denies by default and allows only named pairs or named operations, whether enforced by a mesh, network policy or application policy.",
    "question": "",
@@ -441,7 +431,6 @@
      "auth",
      "authz",
      "network",
-     "security",
      "integration"
     ],
     "min_tier": null
@@ -471,8 +460,7 @@
    "type": "check",
    "severity": "high",
    "tags": [
-    "secrets",
-    "security"
+    "secrets"
    ],
    "requirement": "Credentials are obtained from a secret store or issued dynamically, never baked into images or committed in configuration, and the design names the rotation period.",
    "question": "",
@@ -489,7 +477,6 @@
     "tags_any": [
      "secrets",
      "auth",
-     "security",
      "deployment"
     ],
     "min_tier": null
@@ -519,7 +506,6 @@
    "type": "check",
    "severity": "high",
    "tags": [
-    "security",
     "api",
     "network"
    ],
@@ -537,8 +523,7 @@
     "data_classes": [],
     "tags_any": [
      "api",
-     "network",
-     "security"
+     "network"
     ],
     "min_tier": null
    },
@@ -566,7 +551,6 @@
    "severity": "high",
    "tags": [
     "tls",
-    "security",
     "encryption"
    ],
    "requirement": "Connections use TLS 1.2 or later with cipher suites recommended by current guidance, older protocol versions are disabled, and the design says where TLS is terminated.",
@@ -582,7 +566,6 @@
     "data_classes": [],
     "tags_any": [
      "tls",
-     "security",
      "network",
      "api",
      "encryption"
@@ -607,5 +590,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "61a73c131fb5da4d"
+ "content_hash": "50e77e169feb5f50"
 }

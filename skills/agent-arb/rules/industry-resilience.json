@@ -230,10 +230,10 @@
    "question": "",
    "evidence_hints": [
     "failure mode",
-    "when",
     "fails",
     "unavailable",
-    "partial"
+    "partial failure",
+    "error handling"
    ],
    "expects": [],
    "applies_when": {
@@ -339,5 +339,5 @@
    "reviewed_on": ""
   }
  ],
- "content_hash": "2152a538d6e12b6c"
+ "content_hash": "485aa2c09df8dd97"
 }

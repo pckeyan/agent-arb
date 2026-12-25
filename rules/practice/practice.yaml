@@ -46,10 +46,11 @@ rules:
   - id: PRC-DEC-006
     title: Who was consulted and who is affected
     scope: practice
+    target: document
     type: advisory
     severity: low
     tags: [stakeholders, decision-record]
-    question: Who gave advice on this decision, which teams are affected by it, and have they seen it in this form?
+    question: Who gave advice on this design, which teams are affected by it, and have they seen this version of the document?
     source: {kind: author-principle, name: Andrew Harmel-Law, locator: "Facilitating Software Architecture, Chapter 3, The Advice Process", text_reused: none}
   - id: PRC-DEC-007
     title: Modules are deep, not pass-through
@@ -75,7 +76,7 @@ rules:
     target: document
     severity: high
     tags: [quality-attributes]
-    requirement: The document names the quality attributes that matter and puts them in priority order, so trade-offs between decisions can be resolved consistently.
+    requirement: The document names the quality attributes that matter and puts them in priority order, and the decisions refer to that order when they trade one against another.
     evidence_hints: [priority, ranked, most important, quality attribute, non-functional]
     source: {kind: author-principle, name: Len Bass, Paul Clements and Rick Kazman, locator: "Software Architecture in Practice, 4th ed., Part II, Quality Attributes", text_reused: none}
   - id: PRC-DOC-003
@@ -100,7 +101,7 @@ rules:
     title: The service tier is stated
     scope: practice
     target: document
-    severity: medium
+    severity: high
     tags: [stakeholders, reliability]
     requirement: The document says how critical the service is, for example a tier or classification, so that the expected level of reliability, monitoring and security can be read from it.
     evidence_hints: [tier, criticality, customer-facing, revenue, classification]
