@@ -11,7 +11,18 @@ theme:
 nav:
   - Home: index.md
   - Install: install.md
-  - Writing rules: rule-authoring.md
+  - Guides:
+      - Your first review: guide/first-review.md
+      - Sign-off and re-review: guide/sign-off.md
+      - Dependent architectures: guide/dependencies.md
+      - Company standards: guide/company-standards.md
+      - Running in CI: guide/ci.md
+      - Using the skill: guide/skill.md
+  - Reference:
+      - Commands: reference/cli.md
+      - Configuration: reference/config.md
+      - Rule format and vocabulary: reference/rules.md
+  - Troubleshooting: troubleshooting.md
   - Decision records:
       - Two engines, one spec: adr/0001-two-engines-one-spec.md
       - Rule engine, not prompt: adr/0002-rule-engine-not-prompt.md

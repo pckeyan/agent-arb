@@ -38,6 +38,8 @@ Or copy `skills/agent-arb/` into `~/.claude/skills/` or `~/.codex/skills/`.
 
 ## Use
 
+The [documentation site](docs/index.md) has the full guides: [your first review](docs/guide/first-review.md), [sign-off](docs/guide/sign-off.md), [dependent architectures](docs/guide/dependencies.md), [company standards](docs/guide/company-standards.md), [CI](docs/guide/ci.md), the [skill](docs/guide/skill.md), and the [command](docs/reference/cli.md), [configuration](docs/reference/config.md) and [rule](docs/reference/rules.md) references.
+
 ```bash
 agent-arb review design.md                        # built-in packs, interactive
 agent-arb review design.md --seeds ./standards    # plus your compiled company packs
