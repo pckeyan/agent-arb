@@ -175,6 +175,77 @@
       "title": "ComplianceRow",
       "type": "object"
     },
+    "Component": {
+      "description": "A service, store, queue, topic or external system a document mentions.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "default": "other",
+          "enum": [
+            "service",
+            "store",
+            "queue",
+            "topic",
+            "external",
+            "team",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "described_here": {
+          "default": false,
+          "title": "Described Here",
+          "type": "boolean"
+        },
+        "section_ref": {
+          "default": "",
+          "title": "Section Ref",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Component",
+      "type": "object"
+    },
+    "DataUse": {
+      "properties": {
+        "entity": {
+          "title": "Entity",
+          "type": "string"
+        },
+        "owned": {
+          "default": false,
+          "title": "Owned",
+          "type": "boolean"
+        },
+        "section_ref": {
+          "default": "",
+          "title": "Section Ref",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity"
+      ],
+      "title": "DataUse",
+      "type": "object"
+    },
     "Decision": {
       "properties": {
         "id": {
@@ -248,6 +319,83 @@
       "title": "Decision",
       "type": "object"
     },
+    "DependencySource": {
+      "description": "One external party and what the author said about its architecture document.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "answer": {
+          "default": "unanswered",
+          "enum": [
+            "document",
+            "none",
+            "not-a-dependency",
+            "later",
+            "unanswered"
+          ],
+          "title": "Answer",
+          "type": "string"
+        },
+        "path": {
+          "default": "",
+          "title": "Path",
+          "type": "string"
+        },
+        "document_title": {
+          "default": "",
+          "title": "Document Title",
+          "type": "string"
+        },
+        "document_hash": {
+          "default": "",
+          "title": "Document Hash",
+          "type": "string"
+        },
+        "owner": {
+          "default": "",
+          "title": "Owner",
+          "type": "string"
+        },
+        "section_ref": {
+          "default": "",
+          "title": "Section Ref",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        },
+        "added_by_author": {
+          "default": false,
+          "title": "Added By Author",
+          "type": "boolean"
+        },
+        "changed_since_last_review": {
+          "default": false,
+          "title": "Changed Since Last Review",
+          "type": "boolean"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InteractionModel"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "DependencySource",
+      "type": "object"
+    },
     "Finding": {
       "properties": {
         "rule_id": {
@@ -293,6 +441,18 @@
           "title": "Verified",
           "type": "boolean"
         },
+        "dependency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dependency"
+        },
         "disposition": {
           "default": "open",
           "enum": [
@@ -318,6 +478,120 @@
         "severity"
       ],
       "title": "Finding",
+      "type": "object"
+    },
+    "Identifier": {
+      "description": "A concrete name two documents can share: a topic, table, endpoint, event or host.",
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "section_ref": {
+          "default": "",
+          "title": "Section Ref",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "Identifier",
+      "type": "object"
+    },
+    "Interaction": {
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "mechanism": {
+          "default": "",
+          "title": "Mechanism",
+          "type": "string"
+        },
+        "identifier": {
+          "default": "",
+          "title": "Identifier",
+          "type": "string"
+        },
+        "section_ref": {
+          "default": "",
+          "title": "Section Ref",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "Interaction",
+      "type": "object"
+    },
+    "InteractionModel": {
+      "description": "What one document says about the parts of a system and how they interact. Every item carries a quote.",
+      "properties": {
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "document_hash": {
+          "default": "",
+          "title": "Document Hash",
+          "type": "string"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "interactions": {
+          "items": {
+            "$ref": "#/$defs/Interaction"
+          },
+          "title": "Interactions",
+          "type": "array"
+        },
+        "data": {
+          "items": {
+            "$ref": "#/$defs/DataUse"
+          },
+          "title": "Data",
+          "type": "array"
+        },
+        "identifiers": {
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "title": "Identifiers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document"
+      ],
+      "title": "InteractionModel",
       "type": "object"
     },
     "Layer": {
@@ -357,6 +631,62 @@
         "target"
       ],
       "title": "LevelSummary",
+      "type": "object"
+    },
+    "Link": {
+      "description": "Evidence that the reviewed design and a dependent design touch. The basis says how it was found.",
+      "properties": {
+        "dependency": {
+          "title": "Dependency",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "stated",
+            "shared-identifier",
+            "shared-data",
+            "inferred",
+            "confirmed"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "here": {
+          "title": "Here",
+          "type": "string"
+        },
+        "there": {
+          "title": "There",
+          "type": "string"
+        },
+        "here_section": {
+          "default": "",
+          "title": "Here Section",
+          "type": "string"
+        },
+        "here_quote": {
+          "default": "",
+          "title": "Here Quote",
+          "type": "string"
+        },
+        "there_section": {
+          "default": "",
+          "title": "There Section",
+          "type": "string"
+        },
+        "there_quote": {
+          "default": "",
+          "title": "There Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dependency",
+        "basis",
+        "here",
+        "there"
+      ],
+      "title": "Link",
       "type": "object"
     },
     "Option": {
@@ -550,6 +880,31 @@
         "$ref": "#/$defs/Approval"
       },
       "title": "Approvals",
+      "type": "array"
+    },
+    "interaction_model": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/InteractionModel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "dependencies": {
+      "items": {
+        "$ref": "#/$defs/DependencySource"
+      },
+      "title": "Dependencies",
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/Link"
+      },
+      "title": "Links",
       "type": "array"
     }
   },

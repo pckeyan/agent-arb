@@ -28,18 +28,22 @@ def today() -> str:
 def derive_actions(findings: list[Finding], rules: dict[str, Rule]) -> list[Action]:
     """Failures the document owner must act on.
 
-    A failure becomes an action when it is verified against the text, or when the author
-    accepted, disputed or revised it in the walk-through. An unverified failure that nobody
-    looked at stays in the appendix: a claim the model could not ground is not a commitment.
-    Waived findings are never actions; the waiver and its rationale are recorded instead.
+    A failure becomes an action when it is verified against the text, when the engine decided
+    it rather than the model, or when the author accepted, disputed or revised it in the
+    walk-through. An unverified failure that nobody looked at stays in the appendix: a claim
+    the model could not ground is not a commitment. Waived findings are never actions; the
+    waiver and its rationale are recorded instead.
     """
     out: list[Action] = []
     for f in findings:
         if f.verdict != "fail" or f.disposition == "waived":
             continue
-        if not (f.verified or f.disposition in {"accepted", "disputed", "revised"}):
+        engine_checked = f.rule_id in rules and bool(rules[f.rule_id].check)
+        if not (f.verified or engine_checked or f.disposition in {"accepted", "disputed", "revised"}):
             continue
         title = rules[f.rule_id].title if f.rule_id in rules else f.rule_id
+        if f.dependency:
+            title = f"{title}: {f.dependency}"
         out.append(
             Action(
                 rule_id=f.rule_id,
@@ -164,6 +168,8 @@ def render_alignment(record: Record) -> list[str]:
         lines.append("No action items. Every failure was either waived with a rationale or could not be verified.")
     lines.append("")
 
+    lines.extend(render_dependencies(record))
+
     counts = disposition_summary(record.findings)
     total = sum(counts.values())
     lines.append("### Disposition summary")
@@ -187,6 +193,45 @@ def render_alignment(record: Record) -> list[str]:
         lines.append("| | | pending | |")
     lines.append("")
     lines.append("A row with a date is an acceptance by that person on that date. A row without one is still pending.")
+    lines.append("")
+    return lines
+
+
+ANSWER_LABELS: dict[str, str] = {
+    "document": "document supplied",
+    "none": "no document exists",
+    "not-a-dependency": "not a dependency",
+    "later": "deferred",
+    "unanswered": "no answer",
+}
+
+
+def render_dependencies(record: Record) -> list[str]:
+    """The dependent architectures the review was told about, and how this design links to each."""
+    if not record.dependencies:
+        return []
+    lines = ["### Dependent architectures", ""]
+    lines.append("| Dependency | Answer | Document | Links |")
+    lines.append("|---|---|---|---|")
+    for s in record.dependencies:
+        if s.answer == "document":
+            changed = ", changed since the last review" if s.changed_since_last_review else ""
+            doc = f"{s.document_title or Path(s.path).name} (`{s.document_hash}`{changed})"
+        elif s.answer == "none":
+            doc = f"owner: {s.owner}" if s.owner else "owner not named"
+        else:
+            doc = ""
+        bases = sorted({lk.basis for lk in record.links if lk.dependency == s.name})
+        count = sum(1 for lk in record.links if lk.dependency == s.name)
+        link_text = f"{count} ({', '.join(bases)})" if count else ("none found" if s.answer == "document" else "")
+        name = s.name.replace("|", "/")
+        lines.append(f"| {name} | {ANSWER_LABELS[s.answer]} | {doc.replace('|', '/')} | {link_text} |")
+    lines.append("")
+    lines.append(
+        "Links are found by code: the dependency named in its own document (stated), the same topic, table, "
+        "endpoint or name in both (shared identifier), or data one side owns and the other uses (shared data). "
+        "Each link's quotes are in the JSON record."
+    )
     lines.append("")
     return lines
 

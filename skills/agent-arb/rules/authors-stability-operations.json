@@ -37,6 +37,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -79,6 +80,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -119,6 +121,7 @@
     "min_tier": 2
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -158,6 +161,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "reference",
@@ -198,6 +202,7 @@
     "min_tier": 2
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "reference",

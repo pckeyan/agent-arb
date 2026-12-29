@@ -96,3 +96,70 @@ def test_split_sections_script_matches_engine() -> None:
     assert [(s["ref"], s["heading"], s["start_line"], s["end_line"]) for s in out] == [
         (s.ref, s.heading, s.start_line, s.end_line) for s in engine
     ]
+
+
+def test_dependencies_script_matches_engine(tmp_path: Path) -> None:
+    from agent_arb.dependencies import dependent_document_findings, find_candidates, link_models, pattern_identifiers
+    from agent_arb.models import (
+        Component,
+        DataUse,
+        DependencySource,
+        Identifier,
+        Interaction,
+        InteractionModel,
+        Section,
+    )
+
+    script = SKILL / "scripts" / "dependencies.py"
+
+    def run(*args: str) -> dict:
+        out = subprocess.run([sys.executable, str(script), *args], check=True, capture_output=True, text=True)
+        return json.loads(out.stdout)
+
+    text = "## Interfaces\nPublished to `payment.settled` for orders.internal, see https://pay.example/docs."
+    (tmp_path / "s.txt").write_text(text)
+    section = Section(ref="S3", heading="Interfaces", level=2, start_line=1, end_line=2, text=text)
+    assert run("identifiers", "--section-text", str(tmp_path / "s.txt"), "--ref", "S3")["identifiers"] == [
+        i.model_dump() for i in pattern_identifiers(section)
+    ]
+
+    here = InteractionModel(
+        document="orders.md",
+        components=[
+            Component(name="orders service", described_here=True, quote="a"),
+            Component(name="payment gateway", section_ref="S2", quote="b"),
+            Component(name="platform team", kind="team", quote="c"),
+        ],
+        interactions=[Interaction(source="orders", target="Inventory", mechanism="call", section_ref="S4", quote="d")],
+        identifiers=[Identifier(value="payment.settled", section_ref="S4", quote="e")],
+        data=[DataUse(entity="payment statuses", owned=False, section_ref="S4", quote="f")],
+    )
+    there = InteractionModel(
+        document="pay.md",
+        title="Payment Gateway",
+        identifiers=[Identifier(value="`payment.settled`", section_ref="S3", quote="g")],
+        data=[DataUse(entity="payment status", owned=True, section_ref="S2", quote="h")],
+    )
+    (tmp_path / "here.json").write_text(here.model_dump_json())
+    (tmp_path / "there.json").write_text(there.model_dump_json())
+    engine_candidates = [
+        {"name": c.name, "section_ref": c.section_ref, "quote": c.quote, "answer": c.answer}
+        for c in find_candidates(here)
+    ]
+    assert run("candidates", "--model", str(tmp_path / "here.json"))["candidates"] == engine_candidates
+    got = run("links", "--name", "payment gateway", "--here", str(tmp_path / "here.json"),
+              "--there", str(tmp_path / "there.json"), "--quote", "b")["links"]  # fmt: skip
+    assert got == [lk.model_dump() for lk in link_models("payment gateway", here, there, "b")]
+
+    rule = RuleSet(load_builtin_packs()).rules["PRC-DEP-001"]
+    sources = [
+        DependencySource(name="a", answer="later", quote="x"),
+        DependencySource(name="b", answer="none", owner="B team", added_by_author=True),
+    ]
+    (tmp_path / "deps.json").write_text(json.dumps({"dependencies": [s.model_dump() for s in sources]}))
+    script_findings = run("check", "--dependencies", str(tmp_path / "deps.json"))["findings"]
+    engine = [
+        {k: v for k, v in f.model_dump().items() if k not in {"disposition", "rationale"}}
+        for f in dependent_document_findings(rule, sources)
+    ]
+    assert script_findings == engine

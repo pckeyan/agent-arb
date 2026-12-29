@@ -4,6 +4,11 @@
       "title": "Step",
       "type": "string"
     },
+    "document": {
+      "default": "",
+      "title": "Document",
+      "type": "string"
+    },
     "decision_id": {
       "anyOf": [
         {

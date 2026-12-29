@@ -56,6 +56,18 @@
       "title": "Verified",
       "type": "boolean"
     },
+    "dependency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dependency"
+    },
     "disposition": {
       "default": "open",
       "enum": [

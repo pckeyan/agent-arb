@@ -30,6 +30,7 @@
     "min_tier": null
    },
    "level": 1,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -73,6 +74,7 @@
     "min_tier": null
    },
    "level": 2,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "reference",
@@ -122,6 +124,7 @@
     "min_tier": null
    },
    "level": 2,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -164,6 +167,7 @@
     "min_tier": null
    },
    "level": 2,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -205,6 +209,7 @@
     "min_tier": null
    },
    "level": 2,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -252,6 +257,7 @@
     "min_tier": null
    },
    "level": 3,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -293,6 +299,7 @@
     "min_tier": null
    },
    "level": 3,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "reference",
@@ -334,6 +341,7 @@
     "min_tier": null
    },
    "level": 2,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -374,6 +382,7 @@
     "min_tier": null
    },
    "level": 3,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -415,6 +424,7 @@
     "min_tier": null
    },
    "level": 3,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -456,6 +466,7 @@
     "min_tier": null
    },
    "level": 2,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -496,6 +507,7 @@
     "min_tier": 1
    },
    "level": 4,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -535,6 +547,7 @@
     "min_tier": null
    },
    "level": 3,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -574,6 +587,7 @@
     "min_tier": 1
    },
    "level": 4,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "reference",

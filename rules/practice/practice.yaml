@@ -133,3 +133,13 @@ rules:
     tags: [tradeoff]
     question: Which decision in this document would you make differently if the team were twice the size, or half? What does that tell you about which constraints are really driving the design?
     source: {kind: author-principle, name: Nathaniel Schutta, locator: "Thinking Architecturally, O'Reilly report", text_reused: none}
+  - id: PRC-DEP-001
+    title: Dependent architectures are supplied for review
+    scope: practice
+    target: document
+    severity: high
+    tags: [dependencies, coupling, boundaries]
+    check: dependent-documents
+    requirement: Every external system the design relies on, named or implied, has its architecture or design document supplied for the review, or the author states that none exists and who owns the system. A dependency with no answer, or one deferred, fails; one with no document is unclear.
+    evidence_hints: [depends on, calls, consumes, publishes, owned by, upstream, downstream]
+    source: {kind: author-principle, name: Eric Evans, locator: "Domain-Driven Design, Chapter 14, Maintaining Model Integrity, context map", text_reused: none}

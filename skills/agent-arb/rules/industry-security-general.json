@@ -30,6 +30,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "public-domain",
@@ -71,6 +72,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "public-domain",
@@ -117,6 +119,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "reference",
@@ -159,6 +162,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "public-domain",
@@ -200,6 +204,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "public-domain",

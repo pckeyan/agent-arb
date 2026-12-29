@@ -30,6 +30,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -70,6 +71,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",

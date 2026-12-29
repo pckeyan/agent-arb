@@ -29,6 +29,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -70,6 +71,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -111,6 +113,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -146,6 +149,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -181,6 +185,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -216,6 +221,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -262,6 +268,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -301,6 +308,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -341,6 +349,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -381,6 +390,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -421,6 +431,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -462,6 +473,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "cc-by",
@@ -502,6 +514,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -536,6 +549,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -570,6 +584,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -583,7 +598,52 @@
    "overrides": null,
    "reviewed_by": "",
    "reviewed_on": ""
+  },
+  {
+   "id": "PRC-DEP-001",
+   "title": "Dependent architectures are supplied for review",
+   "scope": "practice",
+   "target": "document",
+   "type": "check",
+   "severity": "high",
+   "tags": [
+    "dependencies",
+    "coupling",
+    "boundaries"
+   ],
+   "requirement": "Every external system the design relies on, named or implied, has its architecture or design document supplied for the review, or the author states that none exists and who owns the system. A dependency with no answer, or one deferred, fails; one with no document is unclear.",
+   "question": "",
+   "evidence_hints": [
+    "depends on",
+    "calls",
+    "consumes",
+    "publishes",
+    "owned by",
+    "upstream",
+    "downstream"
+   ],
+   "expects": [],
+   "applies_when": {
+    "data_classes": [],
+    "tags_any": [],
+    "min_tier": null
+   },
+   "level": null,
+   "check": "dependent-documents",
+   "compliance_refs": [],
+   "source": {
+    "kind": "author-principle",
+    "name": "Eric Evans",
+    "locator": "Domain-Driven Design, Chapter 14, Maintaining Model Integrity, context map",
+    "url": "",
+    "licence": "",
+    "text_reused": "none"
+   },
+   "status": "approved",
+   "overrides": null,
+   "reviewed_by": "",
+   "reviewed_on": ""
   }
  ],
- "content_hash": "8a2845c3d9c26227"
+ "content_hash": "c31675c78a14ad5b"
 }

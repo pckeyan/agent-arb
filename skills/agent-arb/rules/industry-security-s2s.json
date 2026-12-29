@@ -39,6 +39,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [
     "NIST-800-207 Tenet 2",
     "NIST-800-53 AC-3"
@@ -94,6 +95,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [
     "NIST-800-204A Section 4"
    ],
@@ -143,6 +145,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "public-domain",
@@ -192,6 +195,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [
     "NIST-800-57 Part 1 Section 5.3"
    ],
@@ -244,6 +248,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "reference",
@@ -292,6 +297,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "reference",
@@ -339,6 +345,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [
     "NIST-800-53 AC-6",
     "NIST-800-204B Section 4"
@@ -390,6 +397,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "reference",
@@ -436,6 +444,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [
     "NIST-800-207 Tenet 4"
    ],
@@ -482,6 +491,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [
     "NIST-800-53 IA-5"
    ],
@@ -528,6 +538,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "public-domain",
@@ -573,6 +584,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [
     "NIST-800-52 Section 3"
    ],

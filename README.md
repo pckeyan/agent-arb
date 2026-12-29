@@ -67,6 +67,22 @@ agent-arb sign .agent-arb/design.record.json --name "Daniel Okafor" --role "Secu
 
 `sign` updates the JSON record, re-renders the Markdown, and derives the outcome: pending while anyone has not decided, not approved if anyone rejected, otherwise approved or approved with conditions. In interactive mode the review ends by asking for owners, conditions, a one-line statement and the approvers. Action items come from failures that were verified against the text or that the author accepted, disputed or revised; an unverified failure nobody looked at stays in the appendix, and a waived one is recorded with its rationale instead. The acceptance applies to one content hash, so a changed document needs a new review.
 
+### Dependent architectures
+
+A design rarely stands alone. After the decisions are confirmed, the review lists the systems the document relies on but does not describe, each with the sentence it was found in, and asks the author for each one: the path to its architecture or design document (Markdown, PDF or Word), `s` if none exists (with an owner), `n` if it is not a dependency, or `l` for later. It then asks for anything it missed. Each supplied document is read one section per prompt, like the reviewed one, and the two are linked by code: the dependency named in its own document (stated), the same topic, table, endpoint or name in both (shared identifier), or data one side owns and the other uses (shared data).
+
+Rule PRC-DEP-001 fails for a dependency with no answer or one deferred, and is unclear when no document exists. A deferred dependency also becomes a condition of acceptance. In CI, where nobody can answer, the same answers are read from `<document>.dependencies.yaml` next to the document, with paths relative to that file:
+
+```yaml
+dependencies:
+  - {name: payment gateway, document: payment-gateway-design.md}
+  - {name: inventory service, answer: later}
+  - {name: platform team, answer: not-a-dependency}
+  - {name: customer profile, answer: none, owner: CRM team}
+```
+
+The next review of the same document offers the last answers as defaults and says when a dependency's document has changed. Checks across linked documents, such as tier, availability and timeouts against stated latency, are the next phase; see [ADR 0004](docs/adr/0004-dependent-architectures.md).
+
 Try it on the example:
 
 ```bash
@@ -139,7 +155,7 @@ flowchart LR
   style judge fill:#e2f1f5,stroke:#0b6e8a
 ```
 
-The judge may also answer that a rule is not applicable to a decision, which is recorded as a count rather than a finding, so a storage choice is not failed for saying nothing about retries. A pass whose quote is not in the text is dropped before anyone sees it; a near-miss quote is snapped to the real sentence it paraphrases; a failure whose quote is not in the text, or that offers none, is kept but marked unverified, since a wrong citation does not make the concern wrong and an absence cannot be quoted. Two model calls per decision at most: proposing it and judging it. Two human gates: confirming the decision list and walking through findings. The packet is the only thing that leaves the process, and it holds one decision's text plus the rules selected for it. Challenge mode asks the advisory questions before the judge runs.
+The judge may also answer that a rule is not applicable to a decision, which is recorded as a count rather than a finding, so a storage choice is not failed for saying nothing about retries. A pass whose quote is not in the text is dropped before anyone sees it; a near-miss quote is snapped to the real sentence it paraphrases; a failure whose quote is not in the text, or that offers none, is kept but marked unverified, since a wrong citation does not make the concern wrong and an absence cannot be quoted. Two model calls per decision at most: proposing it and judging it, plus one prompt per section to list components and interactions. Three human gates: confirming the decision list, answering for dependent architectures, and walking through findings. The packet is the only thing that leaves the process, and it holds one decision's text plus the rules selected for it. Challenge mode asks the advisory questions before the judge runs.
 
 ### Who does each step
 
@@ -148,6 +164,7 @@ The judge may also answer that a rule is not applicable to a decision, which is 
 | Ingest | Split by headings; PDF and Word converted locally | `Grep` for headings, `Read` by line range |
 | Decisions | Local model, one section per prompt | Host model, one section per prompt |
 | Confirm | Terminal prompt | Conversation with the host agent |
+| Dependencies | Terminal questions, or `<doc>.dependencies.yaml`; linking in Python | Conversation; `scripts/dependencies.py` for candidates, links and PRC-DEP-001 |
 | Select rules | Tag family, scope, target match in Python | `scripts/select_rules.py`, standard library only |
 | Judge | Local model, temperature 0 | Host model, one packet per prompt |
 | Verify quotes | Verbatim check, ungrounded passes dropped | `scripts/verify_quotes.py` |
