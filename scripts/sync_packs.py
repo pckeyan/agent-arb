@@ -33,8 +33,8 @@ tiers = yaml.safe_load((SRC / "tiers.yaml").read_text(encoding="utf-8"))
 (DST / "tiers.json").write_text(json.dumps(tiers, indent=1) + "\n", encoding="utf-8")
 (DST / "tags.json").write_text(json.dumps({"families": TAG_FAMILIES}, indent=1) + "\n", encoding="utf-8")
 REFS = ROOT / "skills" / "agent-arb" / "references"
-for name in ("decisions", "review", "document"):
+for name in ("decisions", "review", "document", "interactions"):
     (REFS / f"{name}-prompt.md").write_text(
         (ROOT / "src" / "agent_arb" / "prompts" / f"{name}.md").read_text(encoding="utf-8"), encoding="utf-8"
     )
-print(f"synced {count} rules and 3 prompts into the skill")
+print(f"synced {count} rules and 4 prompts into the skill")

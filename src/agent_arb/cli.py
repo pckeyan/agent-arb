@@ -13,14 +13,31 @@ from .alignment import add_approver, assign_owner, derive_actions, document_hash
 from .compile import compile_seed, dump_pack
 from .config import CONFIG_PATH, load_config, write_default_config
 from .decisions import propose_decisions
+from .dependencies import (
+    CHECK_DEPENDENT_DOCUMENTS,
+    CHECKS,
+    answers_path,
+    dependency_conditions,
+    dependent_document_findings,
+    document_title,
+    extract_model,
+    find_candidates,
+    link_models,
+    load_answers,
+    merge_answers,
+    previous_answers,
+)
 from .ingest import outline, read_document, split_sections
 from .llm import Model, ModelError, OpenAICompatibleModel
 from .manifest import Manifest
 from .models import (
     AdvisoryAnswer,
     Decision,
+    DependencySource,
     Finding,
+    InteractionModel,
     Layer,
+    Link,
     Outcome,
     Pack,
     PackRef,
@@ -241,6 +258,28 @@ def run_review(
     # 2. per decision: select, advisories, judge, verify, walk-through
     findings: list[Finding] = []
     advisories: list[AdvisoryAnswer] = []
+    # 1b. dependent architectures (ADR 0004): ask for, model and link them
+    interaction_model, skipped = extract_model(document.name, sections, model, manifest)
+    interaction_model.document_hash = document_hash(document)
+    if skipped:
+        typer.secho(f"  interactions: model error in {', '.join(skipped)}, skipped", fg="yellow")
+    file_answers = answers_path(document)
+    try:
+        answers = load_answers(file_answers) if file_answers.exists() else []
+    except ValueError as e:
+        typer.secho(f"  {e}", fg="red")
+        answers = []
+    sources = merge_answers(
+        find_candidates(interaction_model), answers, previous_answers(out / f"{document.stem}.record.json")
+    )
+    if interactive:
+        sources = _ask_dependencies(sources)
+    links = _load_dependencies(sources, interaction_model, model, manifest)
+    typer.echo(
+        f"  dependencies: {len(sources)} external part{'y' if len(sources) == 1 else 'ies'}, "
+        f"{sum(1 for s in sources if s.answer == 'document')} document(s) supplied, {len(links)} link(s)"
+    )
+
     for d in decisions:
         section = by_ref[d.section_ref]
         selected = ruleset.select(d, tier)
@@ -263,13 +302,18 @@ def run_review(
         typer.echo(f"  {d.id} {d.title}: {len(selected)} rules, {sum(1 for f in kept if f.verdict == 'fail')} failed")
 
     # 3. document-target rules against the outline
-    doc_rules = ruleset.document_rules(tier)
+    all_doc_rules = ruleset.document_rules(tier)
+    doc_rules = [r for r in all_doc_rules if not r.check]
     doc_advs = advisories_for(None, doc_rules)
     try:
         doc_kept, _ = judge_document(outline(sections), doc_rules, model, manifest)
     except ModelError as e:
         typer.secho(f"  document: model error ({e})", fg="yellow")
         doc_kept = []
+    # Rules decided by the engine, not the model.
+    for r in all_doc_rules:
+        if r.check == CHECK_DEPENDENT_DOCUMENTS:
+            doc_kept.extend(dependent_document_findings(r, sources))
     if interactive:
         _walk_through(None, doc_kept, ruleset.rules)
         _ask_advisories(None, doc_advs)
@@ -300,6 +344,10 @@ def run_review(
         document_hash=document_hash(document),
         document_version=document_version,
         actions=derive_actions(findings, ruleset.rules),
+        conditions=dependency_conditions(sources),
+        interaction_model=interaction_model,
+        dependencies=sources,
+        links=links,
     )
     for name, role in approvers or []:
         add_approver(record, name, role)
@@ -339,6 +387,101 @@ def _ask_alignment(record: Record) -> None:
             add_approver(record, *_split_approver(who))
         except typer.BadParameter as e:
             typer.secho(f"  {e}", fg="yellow")
+
+
+DEPENDENCY_MENU = (
+    "path of its architecture or design document (.md, .pdf, .docx), "
+    "or [s] no document exists, [n] not a dependency, [l] later"
+)
+DOCUMENT_SUFFIXES = {".md", ".markdown", ".txt", ".pdf", ".docx"}
+
+
+def _ask_dependencies(sources: list[DependencySource]) -> list[DependencySource]:
+    """Ask the author for the architecture document of every external party, then for any that were missed."""
+    if sources:
+        typer.echo("\nThis design appears to rely on systems it does not describe:")
+        for i, s in enumerate(sources, start=1):
+            where = f" {s.section_ref}" if s.section_ref else ""
+            quote = f' "{s.quote[:100]}"' if s.quote else ""
+            typer.echo(f"  {i}. {s.name}{where}{quote}")
+        typer.echo(f"For each, give the {DEPENDENCY_MENU}.")
+        for i, s in enumerate(sources, start=1):
+            _ask_one_dependency(f"  {i}. {s.name}", s)
+    typer.echo("\nAny other system or domain this design depends on, or that depends on it?")
+    while True:
+        name = typer.prompt("  name (blank to finish)", default="", show_default=False).strip()
+        if not name:
+            break
+        s = DependencySource(name=name, added_by_author=True)
+        _ask_one_dependency(f"  {name}: {DEPENDENCY_MENU}\n  ", s)
+        sources.append(s)
+    return sources
+
+
+def _ask_one_dependency(label: str, s: DependencySource) -> None:
+    default = {"document": s.path, "none": "s", "not-a-dependency": "n", "later": "l"}.get(s.answer, "l")
+    for _ in range(3):
+        raw = typer.prompt(label, default=default).strip()
+        choice = raw.lower()
+        if choice in {"s", "n", "l"}:
+            s.answer = {"s": "none", "n": "not-a-dependency", "l": "later"}[choice]  # type: ignore[assignment]
+            s.path = ""
+            if choice == "s":
+                s.owner = typer.prompt("     owner or team", default=s.owner).strip()
+            return
+        path = Path(raw).expanduser()
+        if not path.is_file():
+            typer.secho(f"     {path} is not a file", fg="yellow")
+            continue
+        if path.suffix.lower() not in DOCUMENT_SUFFIXES:
+            typer.secho(f"     {path.suffix} is not a supported document type", fg="yellow")
+            continue
+        try:
+            secs = split_sections(read_document(path))
+        except Exception as e:  # noqa: BLE001
+            typer.secho(f"     {path} could not be read: {e}", fg="yellow")
+            continue
+        title = document_title(secs, path.stem)
+        question = f"     {path.name}: {title}, {len(secs)} sections. Is this the {s.name} design?"
+        if typer.confirm(question, default=True):
+            s.answer = "document"
+            s.path = str(path.resolve())
+            return
+    typer.secho("     no usable answer; recorded as later", fg="yellow")
+    s.answer = "later"
+    s.path = ""
+
+
+def _load_dependencies(
+    sources: list[DependencySource], here: InteractionModel, model: Model, manifest: Manifest
+) -> list[Link]:
+    """Model every supplied document, one section per prompt, and link it to the reviewed design."""
+    links: list[Link] = []
+    for s in sources:
+        if s.answer != "document":
+            continue
+        path = Path(s.path)
+        try:
+            secs = split_sections(read_document(path))
+        except Exception as e:  # noqa: BLE001
+            typer.secho(f"  {s.name}: {path} could not be read ({e}); recorded as unanswered", fg="yellow")
+            s.answer = "unanswered"
+            continue
+        new_hash = document_hash(path)
+        s.changed_since_last_review = bool(s.document_hash) and s.document_hash != new_hash
+        if s.changed_since_last_review:
+            typer.secho(f"  {s.name}: {path.name} has changed since the last review", fg="yellow")
+        s.document_hash = new_hash
+        s.document_title = document_title(secs, path.stem)
+        there, skipped = extract_model(path.name, secs, model, manifest, document_label=path.name)
+        there.document_hash = new_hash
+        if skipped:
+            typer.secho(f"  {s.name}: model error in {', '.join(skipped)}, skipped", fg="yellow")
+        s.model = there
+        found = link_models(s.name, here, there, s.quote)
+        links.extend(found)
+        typer.echo(f"  {s.name}: {path.name}, {len(secs)} sections, {len(found)} link(s)")
+    return links
 
 
 def _confirm_decisions(decisions: list[Decision]) -> list[Decision]:
@@ -502,6 +645,8 @@ def rules_validate(path: Path) -> None:
                     raise ValueError(f"{r.id}: check rule without requirement")
                 if r.type == RuleType.ADVISORY and not r.question:
                     raise ValueError(f"{r.id}: advisory rule without question")
+                if r.check and r.check not in CHECKS:
+                    raise ValueError(f"{r.id}: unknown check {r.check!r}; known: {sorted(CHECKS)}")
             typer.echo(f"ok   {p} ({len(pack.rules)} rules)")
         except Exception as e:  # noqa: BLE001
             bad += 1

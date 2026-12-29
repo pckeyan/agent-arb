@@ -95,6 +95,8 @@ class Rule(BaseModel):
     expects: list[str] = Field(default_factory=list)
     applies_when: AppliesWhen = Field(default_factory=AppliesWhen)
     level: int | None = None
+    check: str = ""
+    """A built-in engine check that decides this rule instead of the model, for example dependent-documents."""
     compliance_refs: list[str] = Field(default_factory=list)
     source: Source
     status: Status = Status.APPROVED
@@ -150,6 +152,8 @@ class Finding(BaseModel):
     quote: str = ""
     explanation: str = ""
     verified: bool = False
+    dependency: str | None = None
+    """The dependent system this finding is about, when it is about one."""
     disposition: Literal["open", "accepted", "disputed", "revised", "waived"] = "open"
     rationale: str = ""
 
@@ -163,6 +167,8 @@ class AdvisoryAnswer(BaseModel):
 
 class ManifestEntry(BaseModel):
     step: str
+    document: str = ""
+    """Empty for the reviewed document; the file name of a dependent document otherwise."""
     decision_id: str | None = None
     sections: list[str] = Field(default_factory=list)
     rule_ids: list[str] = Field(default_factory=list)
@@ -221,6 +227,88 @@ class Action(BaseModel):
     status: Literal["open", "disputed", "done"] = "open"
 
 
+class Component(BaseModel):
+    """A service, store, queue, topic or external system a document mentions."""
+
+    name: str
+    kind: Literal["service", "store", "queue", "topic", "external", "team", "other"] = "other"
+    described_here: bool = False
+    """True when this document designs or runs the component; False when it belongs to someone else."""
+    section_ref: str = ""
+    quote: str = ""
+
+
+class Interaction(BaseModel):
+    source: str
+    target: str
+    mechanism: str = ""
+    """call, publish, consume, read or write."""
+    identifier: str = ""
+    section_ref: str = ""
+    quote: str = ""
+
+
+class DataUse(BaseModel):
+    entity: str
+    owned: bool = False
+    """True when this document's system is the system of record for the entity."""
+    section_ref: str = ""
+    quote: str = ""
+
+
+class Identifier(BaseModel):
+    """A concrete name two documents can share: a topic, table, endpoint, event or host."""
+
+    value: str
+    section_ref: str = ""
+    quote: str = ""
+
+
+class InteractionModel(BaseModel):
+    """What one document says about the parts of a system and how they interact. Every item carries a quote."""
+
+    document: str
+    title: str = ""
+    document_hash: str = ""
+    components: list[Component] = Field(default_factory=list)
+    interactions: list[Interaction] = Field(default_factory=list)
+    data: list[DataUse] = Field(default_factory=list)
+    identifiers: list[Identifier] = Field(default_factory=list)
+
+
+DependencyAnswer = Literal["document", "none", "not-a-dependency", "later", "unanswered"]
+LinkBasis = Literal["stated", "shared-identifier", "shared-data", "inferred", "confirmed"]
+
+
+class Link(BaseModel):
+    """Evidence that the reviewed design and a dependent design touch. The basis says how it was found."""
+
+    dependency: str
+    basis: LinkBasis
+    here: str
+    there: str
+    here_section: str = ""
+    here_quote: str = ""
+    there_section: str = ""
+    there_quote: str = ""
+
+
+class DependencySource(BaseModel):
+    """One external party and what the author said about its architecture document."""
+
+    name: str
+    answer: DependencyAnswer = "unanswered"
+    path: str = ""
+    document_title: str = ""
+    document_hash: str = ""
+    owner: str = ""
+    section_ref: str = ""
+    quote: str = ""
+    added_by_author: bool = False
+    changed_since_last_review: bool = False
+    model: InteractionModel | None = None
+
+
 class Record(BaseModel):
     engine: str
     engine_version: str
@@ -243,3 +331,7 @@ class Record(BaseModel):
     conditions: list[str] = Field(default_factory=list)
     actions: list[Action] = Field(default_factory=list)
     approvals: list[Approval] = Field(default_factory=list)
+    # Dependent architectures (ADR 0004).
+    interaction_model: InteractionModel | None = None
+    dependencies: list[DependencySource] = Field(default_factory=list)
+    links: list[Link] = Field(default_factory=list)

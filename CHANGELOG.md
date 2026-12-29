@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows Keep
 
 ### Added
 - Engine: section ingest for Markdown, PDF and Word; decision extraction one section per prompt; rule packs with supersede, tighten and waive precedence; tag, scope, data-class and tier selection; verbatim quote verification; interactive walk-through with challenge mode; maturity levels for observability, alerting and resilience; compliance traceability; Markdown and JSON record; per-prompt manifest.
-- Rule packs: 119 approved rules across industry (reliability, resilience, recovery, scalability, observability and service levels, security, service-to-service auth, PCI DSS data handling, cost), six author packs and the practice pack. Every rule carries a source and licence.
+- Rule packs: 120 approved rules across industry (reliability, resilience, recovery, scalability, observability and service levels, security, service-to-service auth, PCI DSS data handling, cost), six author packs and the practice pack. Every rule carries a source and licence.
 - Skill for Claude Code and Codex with three standard-library scripts and the packs synced as JSON.
 - Seed compiler for PDF, Markdown and YAML, with a rule-by-rule approval command.
 - Eval corpus of three documents with expected findings, a scoring runner and a CI plumbing gate.
@@ -19,6 +19,8 @@ All notable changes to this project are documented here. The format follows Keep
 - Eval runner: `--out` keeps records, `--only` runs one document, and expected decisions accept any-of keyword slots.
 
 - Alignment page at the top of every record: document content hash and version, outcome, statement, conditions, agreed decisions, action items with owners, disposition summary, and an approvals table with name, role, decision and date. Acceptance is digital, by date; there is no signature column. `agent-arb review --approver "Name, Role"` adds pending approvers, the interactive flow ends by asking for owners, conditions and approvers, and `agent-arb sign` records a decision, re-renders the record and derives the outcome.
+
+- Dependent architectures, phase 1 of ADR 0004. Each document is read into an interaction model (components, interactions, owned and used data, identifiers), one section per prompt with every item quoted. The review lists the external parties it found and asks the author for each one's architecture document, or reads the answers from `<document>.dependencies.yaml` when run without a terminal. Supplied documents (Markdown, PDF or Word) are modelled the same way and linked by code, with a basis on each link: stated, shared identifier or shared data. New rule PRC-DEP-001, decided by the engine rather than the model, fails for a dependency with no answer or one deferred; deferred dependencies become conditions of acceptance; answers and document hashes are remembered for the next review. The record gains `interaction_model`, `dependencies` and `links`, and the alignment page a "Dependent architectures" table. Rules gain a `check` field and findings a `dependency` field. The skill gains `scripts/dependencies.py` and the interactions prompt.
 
 ### Changed
 - Rule review: every pack was reviewed rule by rule.

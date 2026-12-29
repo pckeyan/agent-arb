@@ -16,6 +16,7 @@ nav:
       - Two engines, one spec: adr/0001-two-engines-one-spec.md
       - Rule engine, not prompt: adr/0002-rule-engine-not-prompt.md
       - Sources by licence first: adr/0003-licensing-of-sources.md
+      - Dependent architectures: adr/0004-dependent-architectures.md
 markdown_extensions:
   - tables
   - pymdownx.superfences:

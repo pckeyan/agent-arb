@@ -100,6 +100,9 @@ def test_review_then_sign_command(example_doc: Path, fake_model: FakeModel, tmp_
     saved = json.loads(js.read_text())
     assert saved["outcome"] == "approved-with-conditions"
     assert saved["approvals"][0]["date"] == "2026-11-16"
-    assert saved["conditions"] == ["Add a retry budget before launch"]
+    # Dependencies with no answer come first as conditions (ADR 0004); the signer's condition is appended.
+    assert saved["conditions"][-1] == "Add a retry budget before launch"
+    assert all(c.startswith("Supply the architecture") for c in saved["conditions"][:-1])
     md = (tmp_path / "orders-service-design.record.md").read_text()
-    assert "approved with conditions | 2026-11-16" in md and "1. Add a retry budget before launch" in md
+    n = len(saved["conditions"])
+    assert "approved with conditions | 2026-11-16" in md and f"{n}. Add a retry budget before launch" in md

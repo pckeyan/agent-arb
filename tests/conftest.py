@@ -54,12 +54,29 @@ def scripted_responder(system: str, user: str) -> dict[str, Any]:
                 }
             ]
         }
+    if "listing the parts of a system" in system:
+        return _scripted_interactions(user)
     if "review ONE decision" in system or "document OUTLINE" in system:
         rule_ids = re.findall(r"^- ([A-Z0-9-]+) \[", user.split("RULES:")[-1], re.M)
         text = user.split("SECTION TEXT")[-1] if "SECTION TEXT" in user else user.split("DOCUMENT OUTLINE:")[-1]
         quote = _first_sentence(text) if "SECTION TEXT" in user else text.strip().splitlines()[0]
         return {"findings": [{"rule_id": r, "verdict": "pass", "quote": quote, "explanation": "ok"} for r in rule_ids]}
     return {}
+
+
+_EXTERNAL = re.compile(r"\bthe ([a-z]+ (?:service|gateway|queue|topic))\b")
+
+
+def _scripted_interactions(user: str) -> dict[str, Any]:
+    """Every "the <name> service|gateway|queue|topic" is an external component, quoted by its sentence."""
+    _head, _, body = user.partition("\n\n")
+    components = []
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", body):
+        for m in _EXTERNAL.finditer(sentence):
+            components.append(
+                {"name": m.group(1), "kind": "service", "described_here": False, "quote": sentence.strip()}
+            )
+    return {"components": components, "interactions": [], "data": []}
 
 
 @pytest.fixture

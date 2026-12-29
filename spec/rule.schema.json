@@ -231,6 +231,11 @@
       "default": null,
       "title": "Level"
     },
+    "check": {
+      "default": "",
+      "title": "Check",
+      "type": "string"
+    },
     "compliance_refs": {
       "items": {
         "type": "string"

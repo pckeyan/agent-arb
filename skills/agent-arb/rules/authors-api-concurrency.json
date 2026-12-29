@@ -35,6 +35,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -79,6 +80,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -122,6 +124,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -168,6 +171,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -216,6 +220,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -262,6 +267,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -305,6 +311,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",
@@ -339,6 +346,7 @@
     "min_tier": null
    },
    "level": null,
+   "check": "",
    "compliance_refs": [],
    "source": {
     "kind": "author-principle",

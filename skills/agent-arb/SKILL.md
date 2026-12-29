@@ -31,6 +31,16 @@ For each section, read it and propose decisions using the instructions in `refer
 
 Show the author the list, one line per decision, and ask them to keep, edit or drop each. Renumber and mark `confirmed: true`.
 
+## 3b. Dependent architectures
+
+For each section, list its components, interactions and data using `references/interactions-prompt.md`, with every quote copied verbatim from the section; drop any item whose quote is not in it. Add the identifiers from `python3 scripts/dependencies.py identifiers --section-text <section file> --ref <ref>`. Write the result to `.agent-arb/<doc>.interactions.json` as an interaction model: `{"document", "title", "components", "interactions", "data", "identifiers"}`.
+
+Run `python3 scripts/dependencies.py candidates --model .agent-arb/<doc>.interactions.json`. If `<doc>.dependencies.yaml` exists next to the document, or an earlier `.agent-arb/<doc>.record.json` has a `dependencies` list, apply those answers first and offer them as defaults. Show the author the candidates, one line each with the quote it was found in, then ask one at a time for the path of that system's architecture or design document (Markdown, PDF or Word), or whether no document exists (ask for the owner), it is not a dependency, or the answer comes later. Before accepting a path, read only the document's headings and confirm with the author that it is the right one. Then ask once: "Any other system or domain this design depends on, or that depends on it?"
+
+For every supplied document, build its interaction model the same way, one section at a time, writing `.agent-arb/<doc>.interactions.<dependency>.json`. Then run `python3 scripts/dependencies.py links --name <dependency> --here <this model> --there <that model> --quote <candidate quote>` and keep the links it prints. Do not add links of your own.
+
+Write the answers to `.agent-arb/<doc>.dependencies.json` as `{"dependencies": [...]}`, each with name, answer (`document`, `none`, `not-a-dependency`, `later` or `unanswered`), path, document title, document hash (`shasum -a 256`, first 16 hex characters), owner, section_ref, quote and `added_by_author`.
+
 ## 4. Review each decision
 
 For each confirmed decision:
@@ -44,13 +54,13 @@ For each confirmed decision:
 
 ## 5. Document-level rules
 
-Run `python3 scripts/select_rules.py --document --tier <tier> [--company <folder>]`. Build an outline, headings plus the first two lines of each section, and judge the document-target rules against it using `references/document-prompt.md`. Verify quotes against the outline. Walk the author through failures.
+Run `python3 scripts/select_rules.py --document --tier <tier> [--company <folder>]`. A rule with a `check` field is not judged by you: for `check: dependent-documents`, run `python3 scripts/dependencies.py check --dependencies .agent-arb/<doc>.dependencies.json --rule-id <id> --severity <severity>` and use its findings as they are. Build an outline, headings plus the first two lines of each section, and judge the document-target rules against it using `references/document-prompt.md`. Verify quotes against the outline. Walk the author through failures.
 
 ## 6. Write the record
 
-Before writing, build the alignment page. Compute a short content hash of the document (`shasum -a 256`, first 16 hex characters) so the acceptance is tied to one revision. Derive the action items: every failed finding that was verified or that the author accepted, disputed or revised, and never a waived one. Ask the author for an owner per action, the conditions of acceptance, a one-line statement for approvers, the outcome they are requesting, and the approvers as name and role. Each approver starts as a pending row with an empty date.
+Before writing, build the alignment page. Compute a short content hash of the document (`shasum -a 256`, first 16 hex characters) so the acceptance is tied to one revision. Derive the action items: every failed finding that was verified or that the author accepted, disputed or revised, and never a waived one. Add one condition per dependency answered `later` or `unanswered`: "Supply the architecture or design document for <name>, and review this design's links to it." Ask the author for an owner per action, any further conditions of acceptance, a one-line statement for approvers, the outcome they are requesting, and the approvers as name and role. Each approver starts as a pending row with an empty date.
 
-Write `.agent-arb/<doc>.record.json` with everything: every decision with its findings and dispositions, document-level findings, advisory answers, the compliance traceability rows, and the pack versions used. Then write `.agent-arb/<doc>.record.md` following `references/record-format.md`: the alignment page, then levels observed versus target for observability, alerting and resilience, service levels stated in the document, and the summary. The Markdown stops after the summary. State that this is a design-time review and not an attestation.
+Write `.agent-arb/<doc>.record.json` with everything: every decision with its findings and dispositions, document-level findings, advisory answers, the compliance traceability rows, the pack versions used, and `interaction_model`, `dependencies` (each supplied one with its `model`) and `links`. Then write `.agent-arb/<doc>.record.md` following `references/record-format.md`: the alignment page, then levels observed versus target for observability, alerting and resilience, service levels stated in the document, and the summary. The Markdown stops after the summary. State that this is a design-time review and not an attestation.
 
 Tell the author where the record is and the three findings that matter most.
 
