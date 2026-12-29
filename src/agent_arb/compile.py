@@ -117,6 +117,7 @@ def dump_pack(pack: Pack, path: Path) -> None:
             "expects",
             "level",
             "question",
+            "check",
         ):
             v = r.get(k)
             if v in (None, "", [], {}) or v == {"data_classes": [], "tags_any": [], "min_tier": None}:

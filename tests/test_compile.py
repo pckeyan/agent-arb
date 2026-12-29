@@ -17,6 +17,7 @@ def test_markdown_seed_compiles_to_draft_rules(tmp_path: Path) -> None:
     dump_pack(pack, out)
     reloaded = load_pack(out)
     assert [r.id for r in reloaded.rules] == [r.id for r in pack.rules]
+    assert "check:" not in out.read_text(), "empty fields are left out of a compiled pack"
 
 
 def test_yaml_seed_passthrough() -> None:
