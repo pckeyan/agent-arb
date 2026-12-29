@@ -55,11 +55,13 @@ def test_pattern_identifiers_find_topics_and_trust_domains() -> None:
 
 def test_candidates_skip_own_components_and_teams() -> None:
     im = InteractionModel(
-        document="d.md",
+        document="orders-service-design.md",
+        title="Orders Service: design document",
         components=[
-            Component(name="orders service", described_here=True, quote="q1"),
-            Component(name="payment gateway", quote="q2", section_ref="S2"),
+            Component(name="orders service", kind="service", described_here=True, quote="q1"),
+            Component(name="payment gateway", kind="service", described_here=True, quote="q2", section_ref="S2"),
             Component(name="platform team", kind="team", quote="q3"),
+            Component(name="orders database", kind="store", described_here=True, quote="q6"),
         ],
         interactions=[
             Interaction(source="orders service", target="inventory", mechanism="call", quote="q4", section_ref="S3"),
@@ -67,6 +69,7 @@ def test_candidates_skip_own_components_and_teams() -> None:
         ],
     )
     names = [c.name for c in find_candidates(im)]
+    # A service the model calls "described here" is still asked about unless it is named like the document.
     assert names == ["payment gateway", "inventory"]
 
 

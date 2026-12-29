@@ -36,6 +36,7 @@ CHECKS = {CHECK_DEPENDENT_DOCUMENTS}
 ANSWERS = {"document", "none", "not-a-dependency", "later", "unanswered"}
 KINDS = {"service", "store", "queue", "topic", "external", "team", "other"}
 MECHANISMS = {"call", "publish", "consume", "read", "write"}
+OWNABLE_BY_JUDGEMENT = {"store", "queue", "topic", "other"}
 
 # Words that do not tell two systems apart, so they are ignored when matching names.
 _GENERIC = {
@@ -233,8 +234,16 @@ def extract_model(
 
 
 def find_candidates(im: InteractionModel) -> list[DependencySource]:
-    """External parties: components the document does not design, and interaction ends it does not own."""
-    own = [c.name for c in im.components if c.described_here]
+    """External parties: components the document does not design, and interaction ends it does not own.
+
+    Small models mark nearly every service as described here, so for services and external systems
+    that judgement is not used: one is this design's own only when its name matches the document's
+    title or file name. Stores, queues and topics keep the model's judgement. Asking about one too
+    many is cheap, since the author answers "not a dependency"; missing one is not.
+    """
+    own = [im.title, Path(im.document).stem] + [
+        c.name for c in im.components if c.described_here and c.kind in OWNABLE_BY_JUDGEMENT
+    ]
 
     def is_own(name: str) -> bool:
         return any(names_match(name, o) for o in own)
@@ -249,7 +258,7 @@ def find_candidates(im: InteractionModel) -> list[DependencySource]:
         out.append(DependencySource(name=name, section_ref=section_ref, quote=quote))
 
     for c in im.components:
-        if not c.described_here and c.kind != "team":
+        if c.kind != "team" and not (c.described_here and c.kind in OWNABLE_BY_JUDGEMENT):
             add(c.name, c.section_ref, c.quote)
     for i in im.interactions:
         for end in (i.target, i.source):

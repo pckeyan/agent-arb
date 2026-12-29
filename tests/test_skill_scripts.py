@@ -125,6 +125,7 @@ def test_dependencies_script_matches_engine(tmp_path: Path) -> None:
 
     here = InteractionModel(
         document="orders.md",
+        title="Orders Service",
         components=[
             Component(name="orders service", described_here=True, quote="a"),
             Component(name="payment gateway", section_ref="S2", quote="b"),

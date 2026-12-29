@@ -14,6 +14,7 @@ The logic matches agent_arb.dependencies; tests keep the two in step.
 
 import argparse
 import json
+import os
 import re
 import sys
 
@@ -28,6 +29,7 @@ BACKTICK = re.compile(r"`([^`\n]{3,80})`")
 DOTTED = re.compile(r"\b[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+\b")
 URL = re.compile(r"https?://[^\s)>\]`]+")
 NOT_IDENTIFIERS = {"e.g", "i.e", "etc"}
+OWNABLE_BY_JUDGEMENT = ("store", "queue", "topic", "other")
 
 
 def singular(w):
@@ -72,7 +74,11 @@ def identifiers(text, ref):
 
 def candidates(model):
     comps = model.get("components", [])
-    own = [c["name"] for c in comps if c.get("described_here")]
+    # Services and external systems are own only when named like the document itself; see agent_arb.dependencies.
+    stem = os.path.splitext(os.path.basename(model.get("document", "")))[0]
+    own = [model.get("title", ""), stem] + [
+        c["name"] for c in comps if c.get("described_here") and c.get("kind", "other") in OWNABLE_BY_JUDGEMENT
+    ]
     teams = [c["name"] for c in comps if c.get("kind") == "team"]
     out = []
 
@@ -84,7 +90,7 @@ def candidates(model):
         out.append({"name": name, "section_ref": ref, "quote": quote, "answer": "unanswered"})
 
     for c in comps:
-        if not c.get("described_here") and c.get("kind") != "team":
+        if c.get("kind") != "team" and not (c.get("described_here") and c.get("kind", "other") in OWNABLE_BY_JUDGEMENT):
             add(c["name"], c.get("section_ref", ""), c.get("quote", ""))
     for i in model.get("interactions", []):
         for end in (i["target"], i["source"]):
