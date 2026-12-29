@@ -9,7 +9,7 @@ uv tool install agent-arb
 agent-arb init
 ```
 
-`init` writes `~/.config/agent-arb/config.toml` and checks that the model endpoint answers. The default endpoint is Ollama at `http://localhost:11434/v1` with `llama3.2:3b`. Larger models review better; set `[model].name` to any model your endpoint serves. Any OpenAI-compatible server works: vLLM, LM Studio, llama.cpp server.
+`init` writes `~/.config/agent-arb/config.toml` and checks that the model endpoint answers. The default endpoint is Ollama at `http://localhost:11434/v1` with `llama3.2:3b`, which is small enough to try the tool on any laptop. For real reviews use a 7B-class model or larger, such as `qwen2.5:7b`: set `[model].name` to any model your endpoint serves. See [Configuration](reference/config.md). Any OpenAI-compatible server works: vLLM, LM Studio, llama.cpp server.
 
 Upgrade with `uv tool upgrade agent-arb`.
 
@@ -27,7 +27,7 @@ uv tool install ./agent_arb-<version>-py3-none-any.whl
 npx skills add pckeyan/agent-arb@agent-arb -g
 ```
 
-Or copy `skills/agent-arb/` into `~/.claude/skills/` for Claude Code, `~/.codex/skills/` for Codex, or a project's `.claude/skills/`. The folder needs a Python 3 interpreter on the path for its three scripts and nothing else. It does not need the CLI.
+Or copy `skills/agent-arb/` into `~/.claude/skills/` for Claude Code, `~/.codex/skills/` for Codex, or a project's `.claude/skills/`. The folder needs a Python 3 interpreter on the path for its four scripts and nothing else. It does not need the CLI.
 
 Compiled company packs for the skill are JSON files. Compile and approve with the CLI, then convert:
 
@@ -38,3 +38,7 @@ python -c "import yaml,json,sys; json.dump(yaml.safe_load(open('acme.yaml')), op
 ```
 
 Point the skill at the folder holding `acme.json` when it asks for company packs.
+
+## Next
+
+[Your first review](guide/first-review.md) goes through a real session on the example design.
